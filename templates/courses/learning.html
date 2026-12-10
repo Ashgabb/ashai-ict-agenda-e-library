@@ -1,0 +1,110 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ course.title }} · Community Learning Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'learninghub/styles.css' %}" />
+  </head>
+  <body>
+    <main class="learning-page" data-course-slug="{{ course.slug }}">
+      <header class="learning-page-header">
+        <a class="learning-back-link" href="{% url 'e-library' %}#learning">← All courses</a>
+        <p class="eyebrow"><span class="eyebrow-line"></span>{{ course.subject }} · {{ course.get_level_display }}</p>
+        <h1>{{ course.title }}</h1>
+        <p class="learning-course-description">{{ course.description }}</p>
+      </header>
+
+      <section class="learning-layout" aria-label="Course learning materials">
+        <div class="learning-lessons">
+          {% if course_materials %}
+            <section class="learning-panel">
+              <p class="section-eyebrow">COURSE MATERIALS</p>
+              <h2>Resources</h2>
+              <ul class="learning-material-list">
+                {% for material in course_materials %}
+                  <li>
+                    <div>
+                      <strong>{{ material.title }}</strong>
+                      {% if material.description %}<p>{{ material.description }}</p>{% endif %}
+                    </div>
+                    {% if material.material_type == "file" %}
+                      <a class="learning-resource-link" href="{% url 'course-material-download' course.slug material.id %}">Download ↗</a>
+                    {% else %}
+                      <a class="learning-resource-link" href="{{ material.url }}" target="_blank" rel="noopener noreferrer">
+                        {% if material.material_type == "video" %}Watch video ↗{% else %}Open link ↗{% endif %}
+                      </a>
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            </section>
+          {% endif %}
+
+          {% for lesson in lessons %}
+            <article class="learning-panel lesson-panel" id="lesson-{{ lesson.id }}">
+              <div class="learning-lesson-heading">
+                <div>
+                  <p class="section-eyebrow">LESSON {{ forloop.counter }}{% if lesson.duration_minutes %} · {{ lesson.duration_minutes }} MIN{% endif %}</p>
+                  <h2>{{ lesson.title }}</h2>
+                </div>
+                <button class="lesson-complete-button" type="button" data-complete-lesson="{{ lesson.id }}" {% if lesson.id in completed_lesson_ids %}disabled{% endif %}>
+                  {% if lesson.id in completed_lesson_ids %}Completed ✓{% else %}Mark complete{% endif %}
+                </button>
+              </div>
+              {% if lesson.summary %}<p class="learning-lesson-summary">{{ lesson.summary }}</p>{% endif %}
+              {% if lesson.content %}<div class="learning-lesson-content">{{ lesson.content|linebreaksbr }}</div>{% endif %}
+              {% if lesson.video_url %}
+                <p><a class="learning-resource-link" href="{{ lesson.video_url }}" target="_blank" rel="noopener noreferrer">Watch lesson video ↗</a></p>
+              {% endif %}
+              {% if lesson.materials.all %}
+                <h3 class="learning-material-heading">Lesson resources</h3>
+                <ul class="learning-material-list">
+                  {% for material in lesson.materials.all %}
+                    <li>
+                      <div>
+                        <strong>{{ material.title }}</strong>
+                        {% if material.description %}<p>{{ material.description }}</p>{% endif %}
+                      </div>
+                      {% if material.material_type == "file" %}
+                        <a class="learning-resource-link" href="{% url 'course-material-download' course.slug material.id %}">Download ↗</a>
+                      {% else %}
+                        <a class="learning-resource-link" href="{{ material.url }}" target="_blank" rel="noopener noreferrer">
+                          {% if material.material_type == "video" %}Watch video ↗{% else %}Open link ↗{% endif %}
+                        </a>
+                      {% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </article>
+          {% empty %}
+            <section class="learning-panel"><p>The instructor has not added lessons to this course yet.</p></section>
+          {% endfor %}
+        </div>
+
+        <aside class="learning-panel quiz-panel">
+          <p class="section-eyebrow">CHECK YOUR UNDERSTANDING</p>
+          <h2>Practice test</h2>
+          <p>Generate a short multiple-choice test from the text in this course’s lessons.</p>
+          <div class="quiz-privacy-note">
+            Lesson text is sent to Google Gemini to create the questions. Uploaded files, external links, videos, and learner account details are not sent. Avoid putting personal or sensitive information in lesson text.
+          </div>
+          <button class="primary-button quiz-generate-button" id="generate-quiz" type="button">Generate practice test</button>
+          <p class="quiz-status" id="quiz-status" role="status" aria-live="polite"></p>
+          <form id="quiz-form" hidden>
+            <div id="quiz-questions"></div>
+            <button class="primary-button" type="submit">Submit answers</button>
+          </form>
+          <div id="quiz-results" aria-live="polite"></div>
+        </aside>
+      </section>
+      <form id="csrf-form" hidden>{% csrf_token %}</form>
+    </main>
+    <script src="{% static 'learninghub/course-learning.js' %}"></script>
+  </body>
+</html>

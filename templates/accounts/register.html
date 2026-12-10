@@ -1,0 +1,48 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <title>Create an account — Community Learning Hub</title>
+    <link rel="stylesheet" href="{% static 'learninghub/styles.css' %}" />
+    <style>
+      .auth-shell { display: grid; min-height: 100vh; place-items: center; padding: 28px 16px; }
+      .auth-card { width: min(470px, 100%); padding: 29px; border: 1px solid #e5eae3; border-radius: 12px; background: #fff; box-shadow: 0 16px 55px rgb(34 53 39 / 8%); }
+      .auth-brand { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 22px; }
+      .auth-card h1 { margin: 0 0 7px; font-size: 26px; }
+      .auth-intro { margin: 0 0 18px; color: #818c83; font-size: 11px; line-height: 1.6; }
+      .auth-card form p { display: grid; gap: 5px; margin: 0 0 10px; color: #4a584e; font-size: 10px; }
+      .auth-card input { width: 100%; min-height: 37px; padding: 8px 10px; border: 1px solid #dfe6de; border-radius: 5px; background: #fbfcfa; }
+      .auth-card .helptext, .auth-card ul { color: #89938b; font-size: 8px; line-height: 1.5; }
+      .auth-card ul { margin: 0; padding-left: 17px; }
+      .auth-card ul.errorlist { padding: 8px 10px; border-radius: 5px; background: #fbefeb; color: #9c4e3b; list-style: none; }
+      .auth-card .primary-button { width: 100%; margin-top: 7px; }
+      .auth-switch { margin: 15px 0 0; color: #879188; font-size: 10px; text-align: center; }
+      .auth-switch a, .auth-back { color: #436a4e; font-weight: 700; }
+      .auth-back { display: inline-block; margin-top: 17px; font-size: 10px; }
+      @media (max-width: 520px) { .auth-card { padding: 22px 18px; } }
+    </style>
+  </head>
+  <body>
+    <main class="auth-shell">
+      <section class="auth-card">
+        <a class="auth-brand" href="{% url 'e-library' %}">
+          <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 8.5c4.2-1.6 7.8-.9 11 1.5v16c-3.2-2.4-6.8-3.1-11-1.5zm22 0c-4.2-1.6-7.8-.9-11 1.5v16c3.2-2.4 6.8-3.1 11-1.5z" /></svg></span>
+          <span class="brand-name">learning<span>hub</span></span>
+        </a>
+        <h1>Your next chapter starts here.</h1>
+        <p class="auth-intro">Create a free learner account to save resources and enrol in courses.</p>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ next }}" />
+          {{ form.as_p }}
+          <button class="primary-button" type="submit">Create learner account <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="{% url 'login' %}?next={{ next|urlencode }}">Sign in</a></p>
+        <a class="auth-back" href="{% url 'e-library' %}">← Back to the learning hub</a>
+      </section>
+    </main>
+  </body>
+</html>

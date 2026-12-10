@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <title>Payment status — Community Learning Hub</title>
+    <link rel="stylesheet" href="{% static 'learninghub/styles.css' %}" />
+    <style>
+      .result-shell { display: grid; min-height: 100vh; place-items: center; padding: 28px 16px; }
+      .result-card { width: min(500px, 100%); padding: 30px; border: 1px solid #e5eae3; border-radius: 12px; background: #fff; box-shadow: 0 16px 55px rgb(34 53 39 / 8%); }
+      .result-card h1 { margin: 0 0 10px; color: #2b3a31; font-size: 25px; }
+      .result-card p { color: #77847a; font-size: 12px; line-height: 1.7; }
+      .result-card .primary-button { margin-top: 12px; }
+    </style>
+  </head>
+  <body>
+    <main class="result-shell">
+      <section class="result-card">
+        <p class="section-eyebrow">PAYMENT STATUS</p>
+        {% if payment_status == "successful" %}
+          <h1>Payment confirmed</h1>
+          <p>You’re enrolled in {{ course.title }}. Your course is now available from your learner account.</p>
+          <a class="primary-button" href="{% url 'account' %}">View my courses <span aria-hidden="true">→</span></a>
+        {% elif payment_status == "pending" %}
+          <h1>We’re checking your payment</h1>
+          <p>{{ message }}</p>
+          <a class="primary-button" href="{% url 'account' %}">Check my courses</a>
+        {% else %}
+          <h1>Payment not completed</h1>
+          <p>{{ message }}</p>
+          {% if course %}<a class="primary-button" href="{% url 'course-checkout' course.slug %}">Try again <span aria-hidden="true">→</span></a>{% endif %}
+        {% endif %}
+        <p><a href="{% url 'e-library' %}#learning">Back to courses</a></p>
+      </section>
+    </main>
+  </body>
+</html>

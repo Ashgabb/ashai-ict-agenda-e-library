@@ -1,0 +1,380 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11863e" />
+    <meta
+      name="description"
+      content="Learn, read, and build practical skills with the Community Learning Hub."
+    />
+    <title>Community Learning Hub — Learn without limits</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'learninghub/styles.css' %}" />
+  </head>
+  <body data-authenticated="{% if user.is_authenticated %}true{% else %}false{% endif %}">
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="{% url 'home' %}" aria-label="Back to Ashai ICT Agenda">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M5 8.5c4.2-1.6 7.8-.9 11 1.5v16c-3.2-2.4-6.8-3.1-11-1.5zm22 0c-4.2-1.6-7.8-.9-11 1.5v16c3.2-2.4 6.8-3.1 11-1.5z" /></svg>
+          </span>
+          <span class="brand-name">learning<span>hub</span></span>
+        </a>
+        <div class="sidebar-label">LEARNING SPACE</div>
+        <nav class="side-nav">
+          <a class="nav-link active" href="#home" data-nav="home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z" /></svg>
+            <span>Overview</span>
+          </a>
+          <a class="nav-link" href="#library" data-nav="library">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5Zm0 0v17M9 6h7M9 10h7" /></svg>
+            <span>E-library</span>
+            <span class="nav-count" id="saved-count">0</span>
+          </a>
+          <a class="nav-link" href="#curriculum" data-nav="curriculum">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Zm0 0v16M8 7h8M8 11h8M8 15h5" /></svg>
+            <span>GES / NaCCA curriculum</span>
+          </a>
+          <a class="nav-link" href="#learning" data-nav="learning">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5zm3.5 2v5c3.4 2.6 7.6 2.6 11 0v-5M21 8v7" /></svg>
+            <span>Online courses</span>
+          </a>
+          <a class="nav-link" href="#skills" data-nav="skills">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2zm7 12 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" /></svg>
+            <span>Skills training</span>
+          </a>
+          <a class="nav-link" href="#research" data-nav="research">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.2 4.2M8 9h6m-6 3h4" /></svg>
+            <span>Research centre</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-label side-label-spaced">FOR YOUR COMMUNITY</div>
+        <nav class="side-nav">
+          <a class="nav-link" href="#schools" data-nav="schools">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 10h.01M15 10h.01" /></svg>
+            <span>Schools</span>
+          </a>
+          <a class="nav-link" href="#offline" data-nav="offline">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v4h14v-4" /></svg>
+            <span>Offline downloads</span>
+            <span class="nav-count" id="download-count">0</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-card">
+          <span class="sidebar-card-icon" aria-hidden="true">✦</span>
+          <strong>Learning belongs to everyone.</strong>
+          <p>Free resources. New possibilities.</p>
+          <a href="#library">Explore the library <span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="profile-button" href="{% if user.is_authenticated %}{% url 'account' %}{% else %}{% url 'login' %}{% endif %}" id="profile-button">
+          <span class="avatar">A</span>
+          <span class="profile-copy">
+            <strong>{% if user.is_authenticated %}{{ user.get_short_name|default:user.username }}{% else %}Sign in / register{% endif %}</strong>
+            <small>{% if user.is_authenticated %}{{ user.get_role_display }}{% else %}Learner account{% endif %}</small>
+          </span>
+          <svg class="profile-more" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></svg>
+        </a>
+        {% if user.is_authenticated %}
+          <form class="logout-form" method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form>
+        {% endif %}
+      </aside>
+
+      <main class="main-content" id="home">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Learning space</span><span class="breadcrumb-slash">/</span><strong id="page-title">Overview</strong></div>
+          <div class="topbar-actions">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.2 4.2" /></svg>
+              <input id="global-search" type="search" placeholder="Search books, courses, subjects..." aria-label="Search books, courses, and subjects" />
+              <kbd>/</kbd>
+            </label>
+            <button class="icon-button notification-button" type="button" id="notification-button" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4" /></svg>
+              <span class="notification-dot"></span>
+            </button>
+            <a class="mobile-profile" href="{% if user.is_authenticated %}{% url 'account' %}{% else %}{% url 'login' %}{% endif %}" aria-label="{% if user.is_authenticated %}Open learner account{% else %}Sign in to learner account{% endif %}"><span class="avatar">A</span></a>
+          </div>
+        </header>
+
+        <div class="content-wrap">
+          <section class="welcome-row">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span><time id="today-date"></time></p>
+              <h1>Big ideas start<br class="mobile-break" /> <em>right here.</em></h1>
+              <p class="welcome-copy">A little learning today can open up a whole new world.</p>
+            </div>
+            <div class="welcome-actions">
+              <span class="open-status"><i></i> OPEN TO EVERYONE</span>
+              <span class="welcome-region">Ghana &nbsp;·&nbsp; Everywhere</span>
+            </div>
+          </section>
+
+          <section class="impact-strip" aria-label="Platform at a glance">
+            <div class="impact-item">
+              <span class="impact-icon icon-learners" aria-hidden="true">↗</span>
+              <div><strong>2,001–5,000</strong><span>projected first-year learners</span></div>
+            </div>
+            <div class="impact-item">
+              <span class="impact-icon icon-schools" aria-hidden="true">⌂</span>
+              <div><strong>10+ schools</strong><span>expected to participate</span></div>
+            </div>
+            <div class="impact-item">
+              <span class="impact-icon icon-access" aria-hidden="true">◷</span>
+              <div><strong>Always open</strong><span>learn at your own pace</span></div>
+            </div>
+            <div class="impact-note"><span>✳</span> One platform. Unlimited learning opportunities.</div>
+          </section>
+
+          <section class="hero-card" aria-label="Welcome to the learning hub">
+            <div class="hero-copy">
+              <span class="hero-kicker"><span class="hero-kicker-dot"></span> YOUR COMMUNITY LEARNING HUB</span>
+              <h2>Knowledge has<br />no <em>borders.</em></h2>
+              <p>Read, learn, research and build practical skills — wherever you are, whenever you're ready.</p>
+              <div class="hero-actions">
+                <a class="primary-button" href="#library">Explore the e-library <span aria-hidden="true">↗</span></a>
+                <a class="hero-secondary" href="#learning">Browse courses <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="hero-footnote"><span aria-hidden="true">✓</span> Free learning resources for every curious mind</div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="visual-orbit orbit-outer"></div><div class="visual-orbit orbit-inner"></div>
+              <div class="visual-sun"></div>
+              <div class="visual-book"><span class="visual-book-spine"></span><span class="visual-book-label">THE<br />WORLD IS<br />YOUR<br /><em>CLASSROOM</em></span><span class="visual-book-lines"></span></div>
+              <span class="visual-spark spark-a">✳</span><span class="visual-spark spark-b">✦</span>
+              <span class="visual-note note-a">curiosity<br />looks good on you</span>
+              <span class="visual-note note-b">READ · LEARN · GROW</span>
+              <span class="visual-dot dot-a"></span><span class="visual-dot dot-b"></span><span class="visual-dot dot-c"></span>
+            </div>
+            <div class="hero-decoration" aria-hidden="true">LEARN WITHOUT LIMITS</div>
+          </section>
+
+          <section class="section-block curriculum-section" id="curriculum">
+            <div class="section-heading">
+              <div>
+                <p class="section-eyebrow">GES / NaCCA CURRICULUM</p>
+                <h2>Choose your <em>learning path.</em></h2>
+                <p class="section-description">Browse grade-level subject areas from Kindergarten through SHS, then explore related resources.</p>
+              </div>
+              <a class="outline-button" href="https://curriculumresources.edu.gh/" target="_blank" rel="noopener noreferrer">
+                Official curriculum portal <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="curriculum-controls">
+              <label>LEVEL
+                <select id="curriculum-level" aria-label="Choose a curriculum level">
+                  <option value="kg">Kindergarten</option>
+                  <option value="primary" selected>Primary</option>
+                  <option value="jhs">JHS</option>
+                  <option value="shs">SHS</option>
+                </select>
+              </label>
+              <label>GRADE
+                <select id="curriculum-grade" aria-label="Choose a grade" disabled>
+                  <option value="">Loading grades...</option>
+                </select>
+              </label>
+              <a class="curriculum-source-link" id="curriculum-source-link" href="https://nacca.gov.gh/" target="_blank" rel="noopener noreferrer">NaCCA source ↗</a>
+            </div>
+            <p class="curriculum-framework-note" id="curriculum-framework-note" aria-live="polite"></p>
+            <div class="curriculum-subject-grid" id="curriculum-subject-grid" aria-live="polite"></div>
+            <div class="curriculum-empty-state" id="curriculum-empty-state" hidden>
+              Curriculum subjects are not available for this grade yet. Use the official source link above or contact a platform administrator.
+            </div>
+            <p class="curriculum-disclaimer">This starter directory links to official sources; confirm the latest syllabus there. Textbook matches are by subject and school level, not verified learning-standard alignment.</p>
+          </section>
+
+          <section class="section-block library-section" id="library">
+            <div class="section-heading">
+              <div>
+                <p class="section-eyebrow">THE DIGITAL LIBRARY</p>
+                <h2>Find your next <em>aha!</em></h2>
+                <p class="section-description">Reviewed books, study notes and learning materials for every level.</p>
+              </div>
+              <button class="outline-button" type="button" id="reset-library">Browse everything <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="library-tools">
+              <div class="filter-row" role="group" aria-label="Filter library resources by type">
+                <button class="filter-chip selected" type="button" data-type="All" aria-pressed="true">All resources <span class="filter-count" id="resource-count">11</span></button>
+                <button class="filter-chip" type="button" data-type="Saved" aria-pressed="false">Saved</button>
+                <button class="filter-chip" type="button" data-type="Downloaded" aria-pressed="false">Downloaded</button>
+                <button class="filter-chip" type="button" data-type="Textbook" aria-pressed="false">Textbooks</button>
+                <button class="filter-chip" type="button" data-type="Study guide" aria-pressed="false">Study guides</button>
+                <button class="filter-chip" type="button" data-type="Research" aria-pressed="false">Research</button>
+                <button class="filter-chip" type="button" data-type="Practice set" aria-pressed="false">Practice</button>
+                <button class="filter-chip" type="button" data-type="Video lesson" aria-pressed="false">Videos</button>
+              </div>
+              <label class="level-select-label">LEVEL
+                <select id="level-filter" aria-label="Filter by learning level">
+                  <option value="All">Any level</option>
+                  <option value="Kindergarten">Kindergarten</option>
+                  <option value="Primary">Primary</option>
+                  <option value="JHS">JHS</option>
+                  <option value="SHS">SHS</option>
+                  <option value="Tertiary">Tertiary</option>
+                  <option value="All levels">General / mixed</option>
+                </select>
+              </label>
+            </div>
+            <div class="resource-grid" id="resource-grid" aria-live="polite"></div>
+            <div class="empty-state" id="empty-state" hidden>
+              <span aria-hidden="true">⌕</span>
+              <h3 id="empty-title">No matching resources yet</h3>
+              <p>Try a different search or choose another level.</p>
+              <button class="text-button" type="button" id="clear-search">Clear filters</button>
+            </div>
+            <div class="load-more-row" id="load-more-row" hidden>
+              <button class="outline-button" type="button" id="load-more">Load more resources <span aria-hidden="true">↓</span></button>
+            </div>
+          </section>
+
+          <section class="section-block learning-section" id="learning">
+            <div class="section-heading">
+              <div>
+                <p class="section-eyebrow">LEARN AT YOUR OWN PACE</p>
+                <h2>Small steps, <em>big skills.</em></h2>
+                <p class="section-description">Explore a course, pick up a new skill, and make it your own.</p>
+              </div>
+              <a class="text-button" href="#skills">Explore skills training <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="course-grid" id="course-grid"></div>
+            <div class="course-empty-state" id="course-empty-state" hidden>No matching courses yet. Try another search.</div>
+            <div class="load-more-row" id="course-load-more-row" hidden>
+              <button class="outline-button" type="button" id="load-more-courses">Load more courses <span aria-hidden="true">↓</span></button>
+            </div>
+          </section>
+
+          <section class="skills-banner" id="skills">
+            <div class="skills-decoration" aria-hidden="true"><span class="skills-orbit"></span><span class="skills-star">✳</span><span class="skills-symbol">&lt;/&gt;</span></div>
+            <div class="skills-copy">
+              <span class="skills-kicker">PRACTICAL SKILLS. REAL POSSIBILITIES.</span>
+              <h2>Make your next move<br /><em>your best one.</em></h2>
+              <p>Build skills for work, business and life — from digital basics to coding and creative tools.</p>
+              <div class="skills-tags"><span>Digital literacy</span><span>Coding</span><span>Entrepreneurship</span><span>AI & STEM</span></div>
+            </div>
+            <a class="skills-cta" href="#learning">Find your starting point <span aria-hidden="true">↗</span></a>
+          </section>
+
+          <section class="lower-grid">
+            <div class="research-card" id="research">
+              <div class="lower-card-heading">
+                <div><p class="section-eyebrow">THINK DEEPER</p><h2>Research & <em>reference</em></h2></div>
+                <span class="research-icon" aria-hidden="true">⌕</span>
+              </div>
+              <p>Explore trusted references, research skills and ideas worth sharing.</p>
+              <div class="research-links">
+                <button type="button" data-research="research-skills">A starter guide to research <span>↗</span></button>
+                <button type="button" data-research="digital-citizenship">Digital citizenship & media literacy <span>↗</span></button>
+                <button type="button" data-research="open-learning">Finding open learning resources <span>↗</span></button>
+              </div>
+              <a class="text-button" href="#library" data-research-browse>Browse research materials <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="offline-card" id="offline">
+              <div class="offline-top">
+                <span class="offline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v4h14v-4" /></svg></span>
+                <span class="offline-badge"><i></i> DOWNLOADABLE NOTES</span>
+              </div>
+              <p class="section-eyebrow">LEARNING THAT TRAVELS</p>
+              <h2>Your learning,<br /><em>even offline.</em></h2>
+              <p class="offline-description">Download approved notes and study guides while connected, then keep learning at home or on the go.</p>
+              <div class="offline-status"><span><strong id="offline-total">0</strong> saved for later</span><button class="text-button" type="button" id="browse-downloads">Browse downloads <span aria-hidden="true">→</span></button></div>
+              <div class="offline-progress"><span id="offline-progress"></span></div>
+              <small>Offline access depends on your device and downloaded file format.</small>
+            </div>
+          </section>
+
+          <section class="schools-section" id="schools">
+            <div class="school-copy">
+              <span class="section-eyebrow">LEARNING TOGETHER</span>
+              <h2>Stronger schools.<br /><em>Connected communities.</em></h2>
+              <p>Schools can bring students and teachers together around a shared collection of learning resources.</p>
+              <a class="text-button" href="#schools" id="school-info-link">How school access works <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="school-illustration" aria-hidden="true">
+              <div class="school-sun"></div>
+              <div class="school-building"><div class="school-roof"></div><div class="school-front"><span class="school-window"></span><span class="school-window"></span><span class="school-door"></span></div><div class="school-sign">LEARN TOGETHER</div></div>
+              <span class="school-tree tree-left"></span><span class="school-tree tree-right"></span>
+              <span class="school-person person-left"></span><span class="school-person person-right"></span>
+            </div>
+          </section>
+
+          <footer class="page-footer">
+            <a class="footer-brand" href="{% url 'home' %}"><span class="brand-icon small-brand" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 8.5c4.2-1.6 7.8-.9 11 1.5v16c-3.2-2.4-6.8-3.1-11-1.5zm22 0c-4.2-1.6-7.8-.9-11 1.5v16c3.2-2.4 6.8-3.1 11-1.5z" /></svg></span> Community Learning Hub</a>
+            <span>Read. Learn. Grow. <span aria-hidden="true">♡</span></span>
+            <div class="developer-credit">
+              <img src="{% static 'ashai/manhean-coding-club-logo.jpg' %}" alt="Manhean Coding Club logo" loading="lazy" />
+              <span><small>Platform developed by</small><strong>Manhean Coding Club</strong></span>
+            </div>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a class="mobile-nav-link active" href="#home" data-nav="home"><span class="mobile-nav-icon">⌂</span><span>Home</span></a>
+      <a class="mobile-nav-link" href="#library" data-nav="library"><span class="mobile-nav-icon">▤</span><span>Library</span></a>
+      <a class="mobile-nav-link" href="#curriculum" data-nav="curriculum"><span class="mobile-nav-icon">▤</span><span>Curriculum</span></a>
+      <a class="mobile-nav-link" href="#learning" data-nav="learning"><span class="mobile-nav-icon">◇</span><span>Learn</span></a>
+      <a class="mobile-nav-link" href="#research" data-nav="research"><span class="mobile-nav-icon">⌕</span><span>Research</span></a>
+      <a class="mobile-nav-link" href="#offline" data-nav="offline"><span class="mobile-nav-icon">↓</span><span>Offline</span></a>
+    </nav>
+
+    <dialog class="resource-dialog" id="resource-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-top">
+        <span class="dialog-kicker" id="dialog-kicker">LEARNING RESOURCE</span>
+        <button class="dialog-close" type="button" aria-label="Close resource">×</button>
+      </div>
+      <div class="dialog-scroll">
+        <p class="dialog-subject" id="dialog-subject"></p>
+        <h2 id="dialog-title"></h2>
+        <p class="dialog-description" id="dialog-description"></p>
+        <div class="reading-content" id="dialog-content"></div>
+      </div>
+      <div class="dialog-actions">
+        <button class="primary-button" type="button" id="dialog-download">Download for offline <span aria-hidden="true">↓</span></button>
+        <button class="outline-button dialog-save" type="button" id="dialog-save">Save to my library</button>
+      </div>
+    </dialog>
+    <dialog class="resource-dialog course-dialog" id="course-dialog" aria-labelledby="course-dialog-title">
+      <div class="dialog-top">
+        <span class="dialog-kicker">COURSE OVERVIEW</span>
+        <button class="dialog-close" type="button" id="course-dialog-close" aria-label="Close course details">×</button>
+      </div>
+      <div class="dialog-scroll">
+        <p class="dialog-subject" id="course-dialog-subject"></p>
+        <h2 id="course-dialog-title"></h2>
+        <p class="dialog-description" id="course-dialog-description"></p>
+        <div class="course-detail-grid">
+          <div><span>LEVEL</span><strong id="course-dialog-level"></strong></div>
+          <div><span>INSTRUCTOR</span><strong id="course-dialog-instructor"></strong></div>
+          <div><span>LESSONS</span><strong id="course-dialog-count"></strong></div>
+          <div><span>COURSE FEE</span><strong id="course-dialog-price"></strong></div>
+        </div>
+        <section class="course-curriculum">
+          <h3>Course curriculum</h3>
+          <div class="course-curriculum-list" id="course-dialog-curriculum"></div>
+        </section>
+        <section class="course-curriculum" id="course-preview-materials" hidden>
+          <h3>Preview resources</h3>
+          <div class="course-curriculum-list" id="course-dialog-materials"></div>
+        </section>
+        <p class="course-payment-note" id="course-payment-note"></p>
+      </div>
+      <div class="dialog-actions course-dialog-actions">
+        <button class="primary-button" type="button" id="course-primary-action">Enroll for free</button>
+        <button class="outline-button" type="button" id="course-not-now">Not now</button>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="{% static 'learninghub/app.js' %}"></script>
+  </body>
+</html>

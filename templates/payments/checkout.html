@@ -1,0 +1,54 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <title>Course checkout — Community Learning Hub</title>
+    <link rel="stylesheet" href="{% static 'learninghub/styles.css' %}" />
+    <style>
+      .checkout-shell { display: grid; min-height: 100vh; place-items: center; padding: 28px 16px; }
+      .checkout-card { width: min(560px, 100%); padding: 29px; border: 1px solid #e5eae3; border-radius: 12px; background: #fff; box-shadow: 0 16px 55px rgb(34 53 39 / 8%); }
+      .checkout-card h1 { margin: 0 0 8px; color: #2b3a31; font-size: 25px; }
+      .checkout-intro, .checkout-course p { color: #77847a; font-size: 12px; line-height: 1.7; }
+      .checkout-course { margin: 22px 0; padding: 17px; border: 1px solid #e5eae3; border-radius: 8px; background: #f7f9f5; }
+      .checkout-course h2 { margin: 5px 0; color: #405b48; font-size: 17px; }
+      .checkout-course p { margin: 5px 0; }
+      .checkout-price { color: #355a40 !important; font-size: 17px !important; font-weight: 700; }
+      .checkout-card form p { display: grid; gap: 6px; margin: 12px 0; color: #4a584e; font-size: 11px; }
+      .checkout-card input { width: 100%; min-height: 39px; padding: 8px 10px; border: 1px solid #dfe6de; border-radius: 5px; background: #fbfcfa; }
+      .checkout-error { padding: 11px; border-radius: 6px; background: #fbefeb; color: #9c4e3b; font-size: 11px; }
+      .checkout-card .primary-button { margin-top: 10px; }
+      .checkout-back { display: inline-block; margin-top: 18px; color: #436a4e; font-size: 11px; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <main class="checkout-shell">
+      <section class="checkout-card">
+        <p class="section-eyebrow">SECURE COURSE ENROLMENT</p>
+        {% if already_enrolled %}
+          <h1>You’re already enrolled.</h1>
+          <p class="checkout-intro">This course is already in your learner account.</p>
+          <a class="primary-button" href="{% url 'account' %}">View my courses</a>
+        {% else %}
+          <h1>Review your enrolment</h1>
+          <p class="checkout-intro">Confirm the course and fee. You’ll complete payment on Paystack; the platform will enrol you only after it verifies the payment.</p>
+          <div class="checkout-course">
+            <p class="section-eyebrow">{{ course.subject }} · {{ course.get_level_display }}</p>
+            <h2>{{ course.title }}</h2>
+            <p>{{ course.description }}</p>
+            <p class="checkout-price">Course fee: GH₵{{ course.price_ghs|floatformat:2 }}</p>
+          </div>
+          {% if error_message %}<p class="checkout-error" role="alert">{{ error_message }}</p>{% endif %}
+          <form method="post">
+            {% csrf_token %}
+            {% if email_form %}{{ email_form.email.label_tag }}{{ email_form.email }}{{ email_form.email.errors }}{% endif %}
+            <button class="primary-button" type="submit">Continue to secure Paystack checkout <span aria-hidden="true">→</span></button>
+          </form>
+        {% endif %}
+        <a class="checkout-back" href="{% url 'e-library' %}#learning">← Back to courses</a>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,669 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#11863e" />
+    <meta name="description" content="Ashai ICT Agenda promotes digital literacy and accessible learning opportunities for Tema East and beyond." />
+    <title>Ashai ICT Agenda | Digital learning for Tema East</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'ashai/agenda.css' %}" />
+  </head>
+  <body>
+    <header class="agenda-header">
+      <a class="agenda-logo" href="{% url 'home' %}" aria-label="Ashai ICT Agenda home">
+        <img src="{% static 'ashai/ashai-ict-agenda-logo.png' %}" alt="Ashai ICT Agenda logo: Empowering the youth through Technology and Soft skills" />
+      </a>
+      <nav class="agenda-nav" aria-label="Main navigation">
+        <a href="#vision">Our vision</a>
+        <a href="#focus">What we support</a>
+        <a class="agenda-nav-cta" href="{% url 'e-library' %}">Visit the E-Library <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="agenda-hero" id="vision">
+        <div class="agenda-hero-copy">
+          <p class="agenda-eyebrow"><span></span> ASHAI ICT AGENDA · TEMA EAST</p>
+          <h1>Empowering the youth through <em>Technology and Soft skills</em></h1>
+          <p class="agenda-lead">A community-focused initiative to make digital literacy, learning resources, and practical ICT skills more accessible.</p>
+          <div class="agenda-actions">
+            <a class="agenda-button agenda-button-primary" href="{% url 'e-library' %}">Explore the E-Library <span aria-hidden="true">→</span></a>
+            <a class="agenda-text-link" href="#focus">Discover the agenda <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="agenda-hero-note">Learning tools for Tema East and every curious mind.</p>
+        </div>
+        <figure class="mp-card">
+          <div class="mp-photo-wrap">
+            <img src="{% static 'ashai/tema-east-mp.png' %}" alt="Portrait of Hon. Isaac Ashai Odamtten, Member of Parliament for Tema East Constituency" />
+          </div>
+          <figcaption>
+            <span class="mp-card-mark" aria-hidden="true">TE</span>
+            <span><strong>Hon. Isaac Ashai Odamtten</strong><small>Member of Parliament · Tema East</small></span>
+          </figcaption>
+          <span class="mp-card-accent" aria-hidden="true"></span>
+        </figure>
+        <div class="agenda-hero-orb agenda-orb-one" aria-hidden="true"></div>
+        <div class="agenda-hero-orb agenda-orb-two" aria-hidden="true"></div>
+      </section>
+
+      <section class="agenda-focus section-shell" id="focus">
+        <div class="section-intro">
+          <p class="agenda-eyebrow"><span></span> ASHAI ICT AGENDA COMPONENTS</p>
+          <h2>Practical ICT opportunities<br />for <em>every learner.</em></h2>
+          <p>Explore the agenda focus areas. Open any project to see more information, example activities, and supporting images.</p>
+        </div>
+        <div class="agenda-filters" aria-label="Filter agenda topics" hidden>
+          <button type="button" class="agenda-filter is-active" data-agenda-filter="all" aria-pressed="true">All topics</button>
+          <button type="button" class="agenda-filter" data-agenda-filter="schools" aria-pressed="false">Schools</button>
+          <button type="button" class="agenda-filter" data-agenda-filter="learning" aria-pressed="false">Learning</button>
+          <button type="button" class="agenda-filter" data-agenda-filter="events" aria-pressed="false">Events</button>
+        </div>
+        <div class="focus-grid">
+          <article class="focus-card" data-category="schools" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="View details about Computer Labs for Schools">
+            <div class="component-image">
+              <img src="{% static 'ashai/computer-lab.png' %}" alt="Computer workstations arranged in a bright school lab." loading="lazy" />
+              <span class="component-number">01</span>
+            </div>
+            <div class="focus-card-copy">
+              <h3>Computer Labs for Schools</h3>
+              <p>Support hands-on ICT learning with computer lab spaces and access to devices.</p>
+              <span class="focus-card-action">View project details <span aria-hidden="true">→</span></span>
+            </div>
+            <template class="project-details-template">
+              <div class="project-detail-copy">
+                <p class="project-detail-summary">School computer labs can give learners a dedicated place to practise ICT, explore digital tools, and learn with guidance.</p>
+                <h3>Activities could include</h3>
+                <ul>
+                  <li>Access to computers for guided classroom practice.</li>
+                  <li>Basic computer, file-management, and online-safety skills.</li>
+                  <li>Teacher-supported digital assignments and research.</li>
+                </ul>
+              </div>
+              <div class="project-gallery">
+                <h3>Supporting visuals</h3>
+                <div class="project-gallery-grid">
+                  <figure><img src="{% static 'ashai/computer-lab.png' %}" alt="Computer workstations arranged for school learning." loading="lazy" /><figcaption>Computer access for learning</figcaption></figure>
+                  <figure><img src="{% static 'ashai/illustrations/teacher-workshop.svg' %}" alt="Teachers learning how to use ICT in lessons." loading="lazy" /><figcaption>Teacher guidance</figcaption></figure>
+                  <figure><img src="{% static 'ashai/illustrations/coding-club.svg' %}" alt="Students collaborating on a computer activity." loading="lazy" /><figcaption>Hands-on practice</figcaption></figure>
+                </div>
+              </div>
+            </template>
+          </article>
+          <article class="focus-card" data-category="schools" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="View details about Coding Clubs at Schools">
+            <div class="component-image">
+              <img src="{% static 'ashai/illustrations/coding-club.svg' %}" alt="Illustration of students working together on a coding project." loading="lazy" />
+              <span class="component-number">02</span>
+            </div>
+            <div class="focus-card-copy">
+              <h3>Coding Clubs at Schools</h3>
+              <p>Give students a place to practise programming, teamwork, and creative problem-solving.</p>
+              <span class="focus-card-action">View project details <span aria-hidden="true">→</span></span>
+            </div>
+            <template class="project-details-template">
+              <div class="project-detail-copy">
+                <p class="project-detail-summary">School coding clubs can help students learn by making things together, sharing ideas, and solving problems step by step.</p>
+                <h3>Activities could include</h3>
+                <ul>
+                  <li>Beginner-friendly coding and computational-thinking sessions.</li>
+                  <li>Small team projects such as animations, games, or simple websites.</li>
+                  <li>Peer demonstrations and constructive feedback.</li>
+                </ul>
+              </div>
+              <div class="project-gallery">
+                <h3>Supporting visuals</h3>
+                <div class="project-gallery-grid">
+                  <figure><img src="{% static 'ashai/illustrations/coding-club.svg' %}" alt="Students collaborating on a coding activity." loading="lazy" /><figcaption>Learning together</figcaption></figure>
+                  <figure><img src="{% static 'ashai/illustrations/competitions.svg' %}" alt="Learners celebrating a completed technology challenge." loading="lazy" /><figcaption>Sharing completed work</figcaption></figure>
+                  <figure><img src="{% static 'ashai/illustrations/tech-fair.svg' %}" alt="Students presenting a technology project." loading="lazy" /><figcaption>Presenting ideas</figcaption></figure>
+                </div>
+              </div>
+            </template>
+          </article>
+          <article class="focus-card" data-category="learning" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="View details about E-Learning">
+            <div class="component-image">
+              <img src="{% static 'ashai/illustrations/e-learning.svg' %}" alt="Illustration of a learner using an online lesson on a tablet." loading="lazy" />
+              <span class="component-number">03</span>
+            </div>
+            <div class="focus-card-copy">
+              <h3>E-Learning</h3>
+              <p>Access online courses, books, and study resources through the learning hub.</p>
+              <span class="focus-card-action">View project details <span aria-hidden="true">→</span></span>
+            </div>
+            <template class="project-details-template">
+              <div class="project-detail-copy">
+                <p class="project-detail-summary">The learning hub can connect students to digital books, courses, and study resources so they can learn at their own pace.</p>
+                <h3>What learners can explore</h3>
+                <ul>
+                  <li>Browse books and free learning resources.</li>
+                  <li>Explore course lessons and practice activities.</li>
+                  <li>Use online materials alongside classroom learning.</li>
+                </ul>
+                <a class="agenda-button agenda-button-primary project-dialog-link" href="{% url 'e-library' %}">Visit the E-Library <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="project-gallery">
+                <h3>Supporting visuals</h3>
+                <div class="project-gallery-grid">
+                  <figure><img src="{% static 'ashai/illustrations/e-learning.svg' %}" alt="A learner accessing a digital lesson." loading="lazy" /><figcaption>Learning online</figcaption></figure>
+                  <figure><img src="{% static 'ashai/illustrations/digital-skills.svg' %}" alt="Digital tools for study and creativity." loading="lazy" /><figcaption>Digital study skills</figcaption></figure>
+                  <figure><img src="{% static 'ashai/computer-lab.png' %}" alt="A school computer lab with desktop workstations." loading="lazy" /><figcaption>Learning with devices</figcaption></figure>
+                </div>
+              </div>
+            </template>
+          </article>
+          <article class="focus-card" data-category="learning" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="View details about Digital Skills Training">
+            <div class="component-image">
+              <img src="{% static 'ashai/illustrations/digital-skills.svg' %}" alt="Illustration of digital tools for communication, creativity, and work." loading="lazy" />
+              <span class="component-number">04</span>
+            </div>
+            <div class="focus-card-copy">
+              <h3>Digital Skills Training</h3>
+              <p>Build practical skills in computer basics, productivity tools, and digital creativity.</p>
+              <span class="focus-card-action">View project details <span aria-hidden="true">→</span></span>
+            </div>
+            <template class="project-details-template">
+              <div class="project-detail-copy">
+                <p class="project-detail-summary">Practical digital skills can help young people use technology confidently for learning, communication, and creative work.</p>
+                <h3>Training could cover</h3>
+                <ul>
+                  <li>Computer basics, typing, and managing files.</li>
+                  <li>Productivity tools for documents, presentations, and data.</li>
+                  <li>Online safety, responsible communication, and digital creativity.</li>
+                </ul>
+              </div>
+              <div class="project-gallery">
+                <h3>Supporting visuals</h3>
+                <div class="project-gallery-grid">
+                  <figure><img src="{% static 'ashai/illustrations/digital-skills.svg' %}" alt="Illustrated digital tools for communication and creativity." loading="lazy" /><figcaption>Everyday digital tools</figcaption></figure>
+                  <figure><img src="{% static 'ashai/illustrations/e-learning.svg' %}" alt="A student using a tablet to study." loading="lazy" /><figcaption>Skills for independent study</figcaption></figure>
+                  <figure><img src="{% static 'ashai/illustrations/coding-club.svg' %}" alt="Students practising technology skills together." loading="lazy" /><figcaption>Practice and collaboration</figcaption></figure>
+                </div>
+              </div>
+            </template>
+          </article>
+          <article class="focus-card" data-category="events" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="View details about Tech Fair">
+            <div class="component-image">
+              <img src="{% static 'ashai/illustrations/tech-fair.svg' %}" alt="Illustration of learners presenting technology projects at a fair." loading="lazy" />
+              <span class="component-number">05</span>
+            </div>
+            <div class="focus-card-copy">
+              <h3>Tech Fair</h3>
+              <p>Showcase learner projects and bring schools and communities together around technology.</p>
+              <span class="focus-card-action">View project details <span aria-hidden="true">→</span></span>
+            </div>
+            <template class="project-details-template">
+              <div class="project-detail-copy">
+                <p class="project-detail-summary">A technology fair can give learners a welcoming space to demonstrate what they have made and exchange ideas with others.</p>
+                <h3>A fair could feature</h3>
+                <ul>
+                  <li>Student demonstrations, prototypes, and digital creations.</li>
+                  <li>Exhibits from school clubs and learning groups.</li>
+                  <li>Opportunities for questions, feedback, and community discussion.</li>
+                </ul>
+              </div>
+              <div class="project-gallery">
+                <h3>Supporting visuals</h3>
+                <div class="project-gallery-grid">
+                  <figure><img src="{% static 'ashai/illustrations/tech-fair.svg' %}" alt="Learners presenting technology projects at an event." loading="lazy" /><figcaption>Project showcase</figcaption></figure>
+                  <figure><img src="{% static 'ashai/illustrations/coding-club.svg' %}" alt="Students collaborating on a technology project." loading="lazy" /><figcaption>Creating projects</figcaption></figure>
+                  <figure><img src="{% static 'ashai/illustrations/competitions.svg' %}" alt="A celebration of student innovation." loading="lazy" /><figcaption>Celebrating innovation</figcaption></figure>
+                </div>
+              </div>
+            </template>
+          </article>
+          <article class="focus-card" data-category="schools" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="View details about ICT Teachers Workshop">
+            <div class="component-image">
+              <img src="{% static 'ashai/illustrations/teacher-workshop.svg' %}" alt="Illustration of teachers taking part in an ICT workshop." loading="lazy" />
+              <span class="component-number">06</span>
+            </div>
+            <div class="focus-card-copy">
+              <h3>ICT Teachers Workshop</h3>
+              <p>Support teachers with practical ICT training and ideas for technology-enabled learning.</p>
+              <span class="focus-card-action">View project details <span aria-hidden="true">→</span></span>
+            </div>
+            <template class="project-details-template">
+              <div class="project-detail-copy">
+                <p class="project-detail-summary">Teacher workshops can build confidence in using digital tools and help educators connect technology with their classroom goals.</p>
+                <h3>Workshop topics could include</h3>
+                <ul>
+                  <li>Using devices and digital resources in lessons.</li>
+                  <li>Finding and evaluating online learning materials.</li>
+                  <li>Sharing practical teaching ideas with fellow educators.</li>
+                </ul>
+              </div>
+              <div class="project-gallery">
+                <h3>Supporting visuals</h3>
+                <div class="project-gallery-grid">
+                  <figure><img src="{% static 'ashai/illustrations/teacher-workshop.svg' %}" alt="Educators taking part in an ICT workshop." loading="lazy" /><figcaption>Teacher development</figcaption></figure>
+                  <figure><img src="{% static 'ashai/computer-lab.png' %}" alt="A computer lab ready for a guided learning session." loading="lazy" /><figcaption>Technology in the classroom</figcaption></figure>
+                  <figure><img src="{% static 'ashai/illustrations/e-learning.svg' %}" alt="A learner using digital course material." loading="lazy" /><figcaption>Digital learning resources</figcaption></figure>
+                </div>
+              </div>
+            </template>
+          </article>
+          <article class="focus-card" data-category="events" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="View details about Tech Quiz">
+            <div class="component-image">
+              <img src="{% static 'ashai/illustrations/tech-quiz.svg' %}" alt="Illustration of a student answering a technology quiz." loading="lazy" />
+              <span class="component-number">07</span>
+            </div>
+            <div class="focus-card-copy">
+              <h3>Tech Quiz</h3>
+              <p>Encourage ICT knowledge and confidence through friendly academic challenges.</p>
+              <span class="focus-card-action">View project details <span aria-hidden="true">→</span></span>
+            </div>
+            <template class="project-details-template">
+              <div class="project-detail-copy">
+                <p class="project-detail-summary">A friendly tech quiz can make learning interactive and give students a chance to put their ICT knowledge into practice.</p>
+                <h3>A quiz could explore</h3>
+                <ul>
+                  <li>Digital literacy, computing concepts, and online safety.</li>
+                  <li>Team rounds that reward clear thinking and collaboration.</li>
+                  <li>Questions suited to the participants' learning levels.</li>
+                </ul>
+              </div>
+              <div class="project-gallery">
+                <h3>Supporting visuals</h3>
+                <div class="project-gallery-grid">
+                  <figure><img src="{% static 'ashai/illustrations/tech-quiz.svg' %}" alt="A student answering a technology quiz question." loading="lazy" /><figcaption>Quiz challenge</figcaption></figure>
+                  <figure><img src="{% static 'ashai/illustrations/competitions.svg' %}" alt="Students celebrating participation in a challenge." loading="lazy" /><figcaption>Friendly competition</figcaption></figure>
+                  <figure><img src="{% static 'ashai/illustrations/coding-club.svg' %}" alt="Students working together to solve a problem." loading="lazy" /><figcaption>Team problem-solving</figcaption></figure>
+                </div>
+              </div>
+            </template>
+          </article>
+          <article class="focus-card" data-category="events" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="View details about Competitions">
+            <div class="component-image">
+              <img src="{% static 'ashai/illustrations/competitions.svg' %}" alt="Illustration of a technology competition trophy and awards podium." loading="lazy" />
+              <span class="component-number">08</span>
+            </div>
+            <div class="focus-card-copy">
+              <h3>Competitions</h3>
+              <p>Give learners opportunities to demonstrate skills, present ideas, and celebrate innovation.</p>
+              <span class="focus-card-action">View project details <span aria-hidden="true">→</span></span>
+            </div>
+            <template class="project-details-template">
+              <div class="project-detail-copy">
+                <p class="project-detail-summary">Technology competitions can motivate learners to turn their skills into ideas, prototypes, and presentations.</p>
+                <h3>Challenges could include</h3>
+                <ul>
+                  <li>Designing a useful solution to a local or school challenge.</li>
+                  <li>Building a small digital project or prototype.</li>
+                  <li>Presenting the process, learning, and results to a panel or audience.</li>
+                </ul>
+              </div>
+              <div class="project-gallery">
+                <h3>Supporting visuals</h3>
+                <div class="project-gallery-grid">
+                  <figure><img src="{% static 'ashai/illustrations/competitions.svg' %}" alt="A trophy representing learner achievement." loading="lazy" /><figcaption>Recognising achievement</figcaption></figure>
+                  <figure><img src="{% static 'ashai/illustrations/tech-fair.svg' %}" alt="Learners displaying their technology projects." loading="lazy" /><figcaption>Presenting a solution</figcaption></figure>
+                  <figure><img src="{% static 'ashai/illustrations/coding-club.svg' %}" alt="Students collaborating while building a project." loading="lazy" /><figcaption>Building together</figcaption></figure>
+                </div>
+              </div>
+            </template>
+          </article>
+        </div>
+        <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+          <div class="project-dialog-frame">
+            <header class="project-dialog-header">
+              <div>
+                <p class="agenda-eyebrow"><span></span> ASHAI ICT AGENDA · PROJECT DETAILS</p>
+                <h2 id="project-dialog-title" tabindex="-1"></h2>
+              </div>
+              <button class="project-dialog-close" type="button" aria-label="Close project details" data-project-dialog-close>×</button>
+            </header>
+            <div class="project-dialog-content" data-project-dialog-content></div>
+            <p class="project-dialog-note">Activities shown are examples of what the agenda focus area could include; they are not a report of completed work.</p>
+          </div>
+        </dialog>
+        {{ agenda_projects_json|json_script:"agenda-projects-data" }}
+      </section>
+
+      <section class="tech-quiz section-shell" id="tech-quiz" aria-labelledby="tech-quiz-heading" hidden>
+        <div class="quiz-intro">
+          <p class="agenda-eyebrow"><span></span> PLAY SMART · STAY SAFE</p>
+          <h2 id="tech-quiz-heading">Take the <em>Tech Challenge!</em></h2>
+          <p>Five quick questions. Show off what you know about the digital world.</p>
+        </div>
+        <div class="quiz-card">
+          <div class="quiz-topline">
+            <span>QUICK TECH CHALLENGE</span>
+            <span data-quiz-progress>Question 1 of 5</span>
+          </div>
+          <h3 data-quiz-question></h3>
+          <div class="quiz-options" data-quiz-options role="group" aria-label="Answer choices"></div>
+          <p class="quiz-feedback" data-quiz-feedback aria-live="polite"></p>
+          <button class="quiz-next" data-quiz-next type="button" hidden>Next question</button>
+        </div>
+      </section>
+
+      <section class="agenda-lab section-shell" aria-labelledby="lab-heading">
+        <div class="lab-image">
+          <img src="{% static 'ashai/computer-lab.png' %}" alt="A bright computer lab with desktop workstations arranged for learning." loading="lazy" />
+          <span class="lab-image-label">DIGITAL LEARNING</span>
+        </div>
+        <div class="lab-copy">
+          <p class="agenda-eyebrow"><span></span> ACCESS TO ICT LEARNING</p>
+          <h2 id="lab-heading">A place to explore, create, and <em>connect.</em></h2>
+          <p>Digital learning grows through access, practice, and useful guidance. The Ashai ICT Agenda brings these opportunities together with an online library and learning hub.</p>
+          <a class="agenda-button agenda-button-outline" href="{% url 'e-library' %}">Go to the learning hub <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="agenda-library-callout section-shell">
+        <div>
+          <p class="agenda-eyebrow"><span></span> START LEARNING</p>
+          <h2>Your next lesson is <em>one click away.</em></h2>
+          <p>Browse the E-Library for books, courses, and learning resources.</p>
+        </div>
+        <a class="agenda-button agenda-button-light" href="{% url 'e-library' %}">Open the E-Library <span aria-hidden="true">→</span></a>
+        <span class="callout-decoration" aria-hidden="true">A</span>
+      </section>
+    </main>
+
+    <footer class="agenda-footer">
+      <a class="footer-logo" href="{% url 'home' %}">
+        <img src="{% static 'ashai/ashai-ict-agenda-logo.png' %}" alt="" loading="lazy" />
+      </a>
+      <p>Empowering the youth through Technology and Soft skills</p>
+      <a href="{% url 'e-library' %}">Visit the E-Library ↗</a>
+      <div class="agenda-developer-credit">
+        <img src="{% static 'ashai/manhean-coding-club-logo.jpg' %}" alt="Manhean Coding Club logo" loading="lazy" />
+        <span><small>Platform developed by</small><strong>Manhean Coding Club</strong></span>
+      </div>
+    </footer>
+    <script>
+      (() => {
+        const filterBar = document.querySelector(".agenda-filters");
+        const filterButtons = document.querySelectorAll("[data-agenda-filter]");
+        const focusGrid = document.querySelector(".focus-grid");
+        const projectDataElement = document.querySelector("#agenda-projects-data");
+
+        const createElement = (tag, className = "", text = "") => {
+          const element = document.createElement(tag);
+          if (className) element.className = className;
+          if (text) element.textContent = text;
+          return element;
+        };
+
+        const projectData = projectDataElement
+          ? JSON.parse(projectDataElement.textContent)
+          : null;
+
+        if (focusGrid && projectData && Array.isArray(projectData.projects)) {
+          const createProjectCard = (project) => {
+            const card = createElement("article", "focus-card");
+            card.dataset.category = project.category;
+            card.setAttribute("role", "button");
+            card.tabIndex = 0;
+            card.setAttribute("aria-haspopup", "dialog");
+            card.setAttribute("aria-controls", "project-dialog");
+            card.setAttribute("aria-label", `View details about ${project.title}`);
+
+            const visual = createElement("div", "component-image");
+            if (project.cover_url) {
+              const cover = createElement("img");
+              cover.src = project.cover_url;
+              cover.alt = project.cover_alt_text;
+              cover.loading = "lazy";
+              visual.append(cover);
+            }
+            const number = createElement("span", "component-number", String(project.position).padStart(2, "0"));
+            visual.append(number);
+
+            const copy = createElement("div", "focus-card-copy");
+            copy.append(
+              createElement("h3", "", project.title),
+              createElement("p", "", project.summary),
+            );
+            const action = createElement("span", "focus-card-action", "View project details");
+            action.append(createElement("span", "", "→"));
+            copy.append(action);
+            card.append(visual, copy);
+
+            const detailsTemplate = document.createElement("template");
+            detailsTemplate.className = "project-details-template";
+            const detailCopy = createElement("div", "project-detail-copy");
+            detailCopy.append(createElement("p", "project-detail-summary", project.details));
+            if (project.activities.length) {
+              detailCopy.append(createElement("h3", "", "Activities could include"));
+              const activities = createElement("ul");
+              project.activities.forEach((activity) => activities.append(createElement("li", "", activity)));
+              detailCopy.append(activities);
+            }
+            if (project.slug === "e-learning" && projectData.e_library_url) {
+              const link = createElement("a", "agenda-button agenda-button-primary project-dialog-link", "Visit the E-Library");
+              link.href = projectData.e_library_url;
+              link.append(createElement("span", "", "↗"));
+              detailCopy.append(link);
+            }
+
+            const detailGallery = createElement("div", "project-gallery");
+            if (project.gallery.length) {
+              detailGallery.append(createElement("h3", "", "Supporting visuals"));
+              const galleryGrid = createElement("div", "project-gallery-grid");
+              project.gallery.forEach((item) => {
+                const figure = createElement("figure");
+                const image = createElement("img");
+                image.src = item.url;
+                image.alt = item.alt;
+                image.loading = "lazy";
+                figure.append(image, createElement("figcaption", "", item.caption));
+                galleryGrid.append(figure);
+              });
+              detailGallery.append(galleryGrid);
+            }
+            detailsTemplate.content.append(detailCopy, detailGallery);
+            card.append(detailsTemplate);
+            return card;
+          };
+
+          focusGrid.replaceChildren(...projectData.projects.map(createProjectCard));
+        }
+
+        const focusCards = document.querySelectorAll(".focus-card[data-category]");
+
+        if (filterBar && filterButtons.length && focusCards.length) {
+          filterBar.hidden = false;
+          filterButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+              const selected = button.dataset.agendaFilter;
+              filterButtons.forEach((item) => {
+                const isActive = item === button;
+                item.classList.toggle("is-active", isActive);
+                item.setAttribute("aria-pressed", String(isActive));
+              });
+              focusCards.forEach((card) => {
+                card.hidden = selected !== "all" && card.dataset.category !== selected;
+              });
+            });
+          });
+        }
+
+        const projectDialog = document.querySelector("#project-dialog");
+        const projectDialogTitle = document.querySelector("#project-dialog-title");
+        const projectDialogContent = document.querySelector("[data-project-dialog-content]");
+        const projectDialogClose = document.querySelector("[data-project-dialog-close]");
+
+        if (projectDialog && projectDialogTitle && projectDialogContent && projectDialogClose) {
+          const openProjectDialog = (card) => {
+            const details = card.querySelector(".project-details-template");
+            const title = card.querySelector("h3");
+            if (!details || !title) return;
+            projectDialogTitle.textContent = title.textContent;
+            projectDialogContent.replaceChildren(details.content.cloneNode(true));
+            projectDialog.showModal();
+            projectDialogTitle.focus({ preventScroll: true });
+            projectDialog.scrollTop = 0;
+          };
+
+          focusCards.forEach((card) => {
+            card.addEventListener("click", () => openProjectDialog(card));
+            card.addEventListener("keydown", (event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openProjectDialog(card);
+              }
+            });
+          });
+          projectDialogClose.addEventListener("click", () => projectDialog.close());
+          projectDialog.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+              event.preventDefault();
+              projectDialog.close();
+            }
+          });
+          projectDialog.addEventListener("click", (event) => {
+            if (event.target === projectDialog) projectDialog.close();
+          });
+        }
+
+        const quiz = document.querySelector("#tech-quiz");
+        if (!quiz) return;
+
+        const questionBank = [
+          {
+            prompt: "What does HTML help you create?",
+            answers: ["The structure of a webpage", "A stronger Wi-Fi signal", "A phone battery"],
+            correct: 0,
+          },
+          {
+            prompt: "Someone online asks you for your password. What should you do?",
+            answers: ["Share it if they seem friendly", "Keep it private and tell a trusted adult", "Post it in a group chat"],
+            correct: 1,
+          },
+          {
+            prompt: "A link promises a free phone but asks for your bank PIN. What is the safest move?",
+            answers: ["Click quickly before the offer ends", "Send the PIN to claim it", "Don't click it; report the message"],
+            correct: 2,
+          },
+          {
+            prompt: "What does CSS help you control on a webpage?",
+            answers: ["Its colors and layout", "Your phone's battery level", "Who can access your Wi-Fi"],
+            correct: 0,
+          },
+          {
+            prompt: "What is phishing?",
+            answers: ["A way to trick people into sharing private information", "A safe way to back up files", "A tool for fixing a slow computer"],
+            correct: 0,
+          },
+          {
+            prompt: "An AI tool gives you a surprising fact for homework. What should you do?",
+            answers: ["Check it with a trusted source", "Copy it without checking", "Assume every AI answer is correct"],
+            correct: 0,
+          },
+          {
+            prompt: "Why should you install updates for your apps and devices?",
+            answers: ["Updates can fix problems and security weaknesses", "Updates make passwords unnecessary", "Updates stop you needing backups"],
+            correct: 0,
+          },
+          {
+            prompt: "What is a good way to protect an online account?",
+            answers: ["Use a different strong password for each account", "Use your first name as every password", "Share your password with friends"],
+            correct: 0,
+          },
+          {
+            prompt: "You find a useful idea in someone else's article. What should you do in your schoolwork?",
+            answers: ["Credit the source", "Say you created it", "Remove the author's name"],
+            correct: 0,
+          },
+          {
+            prompt: "A stranger online asks where you live. What is the safest choice?",
+            answers: ["Keep your address private and tell a trusted adult", "Send your exact location", "Post it publicly so others can help"],
+            correct: 0,
+          },
+          {
+            prompt: "What helps you decide whether an online article is reliable?",
+            answers: ["Check who published it and compare with trusted sources", "Trust it because it has a photo", "Believe it if it is shared many times"],
+            correct: 0,
+          },
+          {
+            prompt: "You find a USB drive that does not belong to you. What should you do?",
+            answers: ["Give it to a teacher or trusted adult", "Plug it into a school computer", "Take it home and open every file"],
+            correct: 0,
+          },
+          {
+            prompt: "What is a digital footprint?",
+            answers: ["The trail of activity you leave online", "A mark left by a laptop on a desk", "A list of apps on your phone"],
+            correct: 0,
+          },
+        ];
+        const shuffledQuestions = [...questionBank];
+        for (let index = shuffledQuestions.length - 1; index > 0; index -= 1) {
+          const swapIndex = Math.floor(Math.random() * (index + 1));
+          [shuffledQuestions[index], shuffledQuestions[swapIndex]] = [shuffledQuestions[swapIndex], shuffledQuestions[index]];
+        }
+        const questions = shuffledQuestions.slice(0, 5);
+        const progress = quiz.querySelector("[data-quiz-progress]");
+        const prompt = quiz.querySelector("[data-quiz-question]");
+        const options = quiz.querySelector("[data-quiz-options]");
+        const feedback = quiz.querySelector("[data-quiz-feedback]");
+        const next = quiz.querySelector("[data-quiz-next]");
+        let current = 0;
+        let score = 0;
+        let answered = false;
+        let complete = false;
+
+        const renderQuestion = () => {
+          const question = questions[current];
+          progress.textContent = `Question ${current + 1} of ${questions.length}`;
+          prompt.textContent = question.prompt;
+          options.replaceChildren();
+          feedback.textContent = "";
+          next.hidden = true;
+          answered = false;
+          const shuffledAnswers = question.answers.map((answer, index) => ({
+            answer,
+            isCorrect: index === question.correct,
+          }));
+          for (let index = shuffledAnswers.length - 1; index > 0; index -= 1) {
+            const swapIndex = Math.floor(Math.random() * (index + 1));
+            [shuffledAnswers[index], shuffledAnswers[swapIndex]] = [shuffledAnswers[swapIndex], shuffledAnswers[index]];
+          }
+          shuffledAnswers.forEach((choice) => {
+            const option = document.createElement("button");
+            option.type = "button";
+            option.className = "quiz-option";
+            option.textContent = choice.answer;
+            option.addEventListener("click", () => {
+              if (answered) return;
+              answered = true;
+              const isCorrect = choice.isCorrect;
+              if (isCorrect) score += 1;
+              option.classList.add(isCorrect ? "is-correct" : "is-incorrect");
+              if (!isCorrect) options.children[shuffledAnswers.findIndex((answer) => answer.isCorrect)].classList.add("is-correct");
+              options.querySelectorAll("button").forEach((item) => { item.disabled = true; });
+              feedback.textContent = isCorrect ? "Nice one! That's correct." : "Not quite. The highlighted answer is the safest choice.";
+              next.textContent = current === questions.length - 1 ? "See my score" : "Next question";
+              next.hidden = false;
+            });
+            options.append(option);
+          });
+        };
+
+        quiz.hidden = false;
+        renderQuestion();
+        next.addEventListener("click", () => {
+          if (complete) {
+            current = 0;
+            score = 0;
+            complete = false;
+            renderQuestion();
+          } else if (current < questions.length - 1) {
+            current += 1;
+            renderQuestion();
+          } else {
+            complete = true;
+            progress.textContent = "Challenge complete";
+            prompt.textContent = "Great job giving it a go!";
+            options.replaceChildren();
+            feedback.textContent = `You scored ${score} out of ${questions.length}. Keep exploring and learning!`;
+            next.textContent = "Play again";
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

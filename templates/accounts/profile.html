@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <title>Your account — Community Learning Hub</title>
+    <link rel="stylesheet" href="{% static 'learninghub/styles.css' %}" />
+    <style>
+      .profile-page { width: min(760px, calc(100% - 32px)); margin: 48px auto; }
+      .profile-card { padding: 24px; border: 1px solid #e5eae3; border-radius: 10px; background: #fff; }
+      .profile-card h1 { font-size: 26px; }
+      .profile-meta { color: #77847a; font-size: 12px; line-height: 1.8; }
+      .profile-course { display: flex; justify-content: space-between; gap: 15px; padding: 13px 0; border-top: 1px solid #e9ede7; font-size: 11px; }
+      .profile-course span { color: #748075; }
+      .profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 15px; margin-top: 20px; }
+      .profile-actions form { margin: 0; }
+      .profile-actions button { padding: 8px 11px; border: 1px solid #dfe6de; border-radius: 5px; background: #fff; color: #436a4e; font-size: 10px; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <main class="profile-page">
+      <section class="profile-card">
+        <p class="section-eyebrow">LEARNER ACCOUNT</p>
+        <h1>Hello, {{ request.user.get_short_name|default:request.user.username }}.</h1>
+        <p class="profile-meta">
+          {{ request.user.email }}<br />
+          Role: {{ request.user.get_role_display }}{% if request.user.school %}<br />School: {{ request.user.school.name }}{% endif %}
+        </p>
+        <h2 class="section-eyebrow">YOUR COURSES</h2>
+        {% for enrollment in enrollments %}
+          <div class="profile-course"><strong>{{ enrollment.course.title }}</strong><span>{{ enrollment.get_status_display }}</span></div>
+        {% empty %}
+          <p class="profile-meta">You haven't enrolled in a course yet.</p>
+        {% endfor %}
+        <div class="profile-actions">
+          <a class="primary-button" href="{% url 'e-library' %}#learning">Browse courses <span aria-hidden="true">↗</span></a>
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form>
+          <a class="text-button" href="{% url 'home' %}">Back to home</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
